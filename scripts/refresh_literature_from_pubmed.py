@@ -12,6 +12,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 CURATED = {
+    "43106727": ("swine_amr", "15 isolati di Streptococcus suis sierotipo 9 da suini con streptococcosi in Lombardia, 2002-2020, di cui 8 ST123. Conteggio di isolati: i tassi di resistenza ai β-lattamici del paper sono nazionali (Italia vs Spagna) e non sono disaggregati per regione italiana. La provenienza regionale deriva dal campo geo_loc_name dei metadati NCBI BioSample citati nella Data Availability (164 genomi; geo_loc_name Italy: Lombardy). 14 isolati italiani non hanno regione dichiarata (geo_loc_name Italy: unknown). Lo studio descrive 85 isolati italiani e 81 spagnoli; 2 isolati italiani del paper non compaiono nella lista di accession."),
     "42702569": ("human_antimicrobial_use", "Consumi ospedalieri di antibiotici in Lombardia, 2017-2024, in DDD per 100 giornate di degenza, distinti per reparti medici, chirurgici e di terapia intensiva. Uso, non resistenza."),
     "42650660": ("companion_animal_amr", "Klebsiella pneumoniae complex ESBL in 4/200 gatti ricoverati all'Ospedale veterinario didattico di Milano (Università degli Studi di Milano), 2020-2026; blaCTX-M-15, blaSHV e blaTEM."),
     "42644089": ("wildlife_amr", "205 uccelli selvatici ricoverati al Centro Recupero Fauna Selvatica WWF di Vanzago, marzo-agosto 2024 e luglio-dicembre 2025; Gram-positivi, soprattutto Enterococcus spp. (MDR nel 17% degli isolati Gram-positivi). Coorte da centro recupero, non fauna libera."),
@@ -133,9 +134,12 @@ def main() -> int:
     records = list(catalog.get("records", [])) + additions
     records.sort(key=lambda item: (-int(item.get("year", 0)), str(item.get("title", "")).casefold()))
     catalog["selection_note"] = (
-        "Selezione curata e aggiornata il 2026-11-11: studi regionali o locali con collegamento "
+        "Selezione curata e aggiornata il 2026-12-11: studi regionali o locali con collegamento "
         "territoriale esplicito alla Lombardia. Non equivale a una revisione sistematica e gli "
-        "studi locali non sono trasformati automaticamente in stime regionali."
+        "studi locali non sono trasformati automaticamente in stime regionali. Se un paper "
+        "riporta i tassi di resistenza solo a scala nazionale, la scheda lombarda pubblica il "
+        "conteggio degli isolati e indica quando la regione proviene dal campo geo_loc_name dei "
+        "BioSample citati nella Data Availability."
     )
     catalog["records"] = records
     catalog_path.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

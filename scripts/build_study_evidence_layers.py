@@ -49,6 +49,7 @@ POINTS = {
     "insubria": (9.09526, 45.80194, "Università degli Studi dell'Insubria, Como", "OpenStreetMap Nominatim: Università dell'Insubria, Via Francesco Anzani, Como. Sede dell'ente, non un punto di campionamento."),
 }
 ORGANISM = {
+    "pubmed_43106727": "Streptococcus suis sierotipo 9 (conteggio: 15 isolati, di cui 8 ST123)",
     "pubmed_41938218": "S. aureus, P. aeruginosa, K. pneumoniae, E. coli",
     "pubmed_42223260": "K. pneumoniae ST6668, blaNDM-1",
     "pubmed_42217672": "Neisseria gonorrhoeae",
@@ -267,6 +268,7 @@ def main() -> None:
         "Province già registrate nella scheda Raineri dell'atlante. Il centro di recupero non è un punto distinto da queste province nel collegamento usato qui.")
 
     regional_ids = [
+        "pubmed_43106727",
         "pubmed_42702569", "pubmed_42203922", "pubmed_42578762", "pubmed_42511134",
         "pubmed_41750509", "pubmed_42515098", "pubmed_39200700", "antonelli_pps3_lombardy_2024",
         "comelli_microbio_2024", "pubmed_35743817", "pubmed_34664793", "pubmed_32825203",
@@ -274,7 +276,8 @@ def main() -> None:
         "pubmed_23731504", "pubmed_21706227", "luzzaro_bloodstream_lombardy_2002",
     ]
     add("regional", regional_ids, region, "Lombardia", "regione",
-        "Gli autori dichiarano la Lombardia, più ospedali non nominati, o una filiera regionale. Il contorno regionale non è un punto di misura.")
+        "Gli autori dichiarano la Lombardia, più ospedali non nominati, o una filiera regionale. Per Massacci et al. 2026 (PMID 43106727) la Lombardia non compare nel testo: i 15 isolati suini (2002-2020, di cui 8 ST123) sono il conteggio dei BioSample con geo_loc_name Italy: Lombardy citati nella Data Availability. I tassi di resistenza di quello studio sono nazionali (Italia vs Spagna). 14 isolati italiani non hanno regione dichiarata (Italy: unknown). Il contorno regionale non è un punto di misura.",
+        "PMID 43106727 entra come conteggio di isolati. I tassi di resistenza del paper restano quelli nazionali, Italia vs Spagna.")
 
     expected = set(by_id)
     got = set(placed)

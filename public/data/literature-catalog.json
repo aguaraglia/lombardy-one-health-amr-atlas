@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "edition": "lom_amr_atlas",
-  "selection_note": "Selezione curata e aggiornata il 2026-11-11: studi regionali o locali con collegamento territoriale esplicito alla Lombardia. Non equivale a una revisione sistematica e gli studi locali non sono trasformati automaticamente in stime regionali.",
+  "selection_note": "Selezione curata e aggiornata il 2026-12-11: studi regionali o locali con collegamento territoriale esplicito alla Lombardia. Non equivale a una revisione sistematica e gli studi locali non sono trasformati automaticamente in stime regionali. Se un paper riporta i tassi di resistenza solo a scala nazionale, la scheda lombarda pubblica il conteggio degli isolati e indica quando la regione proviene dal campo geo_loc_name dei BioSample citati nella Data Availability.",
   "records": [
     {
       "id": "pubmed_41938218",
@@ -14,6 +14,18 @@
       "pmid": "41938218",
       "doi": "10.1016/j.ijregi.2026.100872",
       "source_url": "https://pubmed.ncbi.nlm.nih.gov/41938218/"
+    },
+    {
+      "id": "pubmed_43106727",
+      "year": 2026,
+      "title": "Genomic Characterization of Streptococcus suis Serotype 9 Sequence Type 123 Reveals Emerging Beta-Lactam Reduced Susceptibility in Italy and Spain.",
+      "authors": "Massacci FR et al.",
+      "journal": "Transboundary and emerging diseases",
+      "scope": "swine_amr",
+      "geographic_link": "15 isolati di Streptococcus suis sierotipo 9 da suini con streptococcosi in Lombardia, 2002-2020, di cui 8 ST123. Conteggio di isolati: i tassi di resistenza ai β-lattamici del paper sono nazionali (Italia vs Spagna) e non sono disaggregati per regione italiana. La provenienza regionale deriva dal campo geo_loc_name dei metadati NCBI BioSample citati nella Data Availability (164 genomi; geo_loc_name Italy: Lombardy). 14 isolati italiani non hanno regione dichiarata (geo_loc_name Italy: unknown). Lo studio descrive 85 isolati italiani e 81 spagnoli; 2 isolati italiani del paper non compaiono nella lista di accession.",
+      "pmid": "43106727",
+      "doi": "10.1155/tbed/1408627",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/43106727/"
     },
     {
       "id": "pubmed_42223260",
